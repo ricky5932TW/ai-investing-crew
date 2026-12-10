@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+.next/
+
+# Local app data (contains synced settings / API keys — never commit)
+.data/
+
+# Environment files (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Logs and generated files
+*.log
+*.tsbuildinfo
+__pycache__/
+.venv/
+
+# Vendored / raw pipeline artifacts (never publish raw dumps or archives)
+vendor/
+*-raw/
+*.zip
+*.tar.gz

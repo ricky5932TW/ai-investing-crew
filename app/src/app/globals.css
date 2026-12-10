@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --aw-bg-void: #000000;
+  --aw-bg-panel: #060708;
+  --aw-bg-elevated: #0e1014;
+  --aw-bg-hover: #171a21;
+  --aw-border-dim: #23262e;
+  --aw-border-strong: #3a3f4b;
+  --aw-border-pixel: #4b5263;
+  --aw-text-primary: #f5f7fa;
+  --aw-text-secondary: #c4cad4;
+  --aw-text-muted: #7b8290;
+  --aw-accent-gold: #ff9e00;
+  --aw-accent-gold-hi: #ffb733;
+  --aw-accent-gold-dim: rgba(255, 158, 0, 0.14);
+  --aw-accent-contrast: #000000;
+  --aw-accent-jade: #10b981;
+  --aw-accent-jade-text: #34d399;
+  --aw-accent-sky: #00d4ff;
+  --aw-accent-crimson: #ef4444;
+  --aw-accent-crimson-text: #f87171;
+  --aw-shadow-pixel: 3px 3px 0px #000000;
+  --aw-shadow-pixel-gold: 3px 3px 0px #331f00;
+  --aw-font-sans: 'IBM Plex Sans', 'Noto Sans TC', 'Microsoft JhengHei', ui-sans-serif, system-ui, sans-serif;
+  --aw-font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+  --aw-radius: 0px;
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+  --aw-bg-void: #f5f6f8;
+  --aw-bg-panel: #ffffff;
+  --aw-bg-elevated: #eef0f4;
+  --aw-bg-hover: #e4e7ee;
+  --aw-border-dim: #d4d8e1;
+  --aw-border-strong: #9ca3af;
+  --aw-border-pixel: #374151;
+  --aw-text-primary: #0a0c10;
+  --aw-text-secondary: #374151;
+  --aw-text-muted: #6b7280;
+  --aw-accent-gold: #c2410c;
+  --aw-accent-gold-hi: #9a3412;
+  --aw-accent-gold-dim: rgba(194, 65, 12, 0.1);
+  --aw-accent-contrast: #ffffff;
+  --aw-accent-jade: #059669;
+  --aw-accent-jade-text: #047857;
+  --aw-accent-sky: #0369a1;
+  --aw-accent-crimson: #dc2626;
+  --aw-accent-crimson-text: #b91c1c;
+  --aw-shadow-pixel: 3px 3px 0px #cbd5e1;
+  --aw-shadow-pixel-gold: 3px 3px 0px #fdba74;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--aw-bg-void);
+  color: var(--aw-text-primary);
+  font-family: var(--aw-font-sans);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--aw-border-strong);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--aw-border-strong) transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--aw-border-strong);
+  border-radius: 0px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--aw-accent-gold);
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 終端風隱藏捲軸：仍可用滾輪 / 觸控捲動，只是不顯示軌道 */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.rpg-frame {
+  border: 2px solid var(--aw-border-strong);
+  background: var(--aw-bg-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--aw-shadow-pixel);
+  border-radius: 0px;
+}
+
+.rpg-frame-gold {
+  border: 2px solid var(--aw-accent-gold);
+  background: var(--aw-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--aw-accent-gold-dim), var(--aw-shadow-pixel-gold);
+  border-radius: 0px;
+}
+
+.rpg-btn {
+  border: 2px solid var(--aw-border-pixel);
+  box-shadow: var(--aw-shadow-pixel);
+  border-radius: 0px;
+  transition: transform 60ms steps(1, end), background-color 100ms linear, border-color 100ms linear;
+}
+
+.rpg-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.rpg-pixel-bar {
+  border-top: 2px dashed var(--aw-border-dim);
+}
+
+.tabular-nums-mono {
+  font-family: var(--aw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Bloomberg Terminal chrome ---- */
+
+.bb-topbar {
+  background: var(--aw-bg-elevated);
+  border-bottom: 1px solid var(--aw-border-dim);
+  border-left: 3px solid var(--aw-accent-gold);
+}
+
+.bb-pane-head {
+  background: var(--aw-bg-elevated);
+  border-bottom: 1px solid var(--aw-border-dim);
+}
+
+/* ---- 8-Bit dialogue stage ---- */
+
+.rpg-dialogue-box {
+  border: 2px solid var(--aw-border-strong);
+  background: var(--aw-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--aw-accent-gold-dim), var(--aw-shadow-pixel);
+  border-radius: 0px;
+}
+
+.rpg-dialogue-box-amber {
+  border: 2px solid var(--aw-accent-gold);
+  background: var(--aw-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--aw-accent-gold-dim), var(--aw-shadow-pixel-gold);
+  border-radius: 0px;
+}
+
+@keyframes rpg-talk-bounce {
+  0%, 49% { transform: translateY(0px); }
+  50%, 100% { transform: translateY(-3px); }
+}
+
+.rpg-talk-bounce {
+  animation: rpg-talk-bounce 320ms steps(1, end) infinite;
+}
+
+@keyframes rpg-next-arrow {
+  0%, 49% { transform: translateY(0px); opacity: 1; }
+  50%, 100% { transform: translateY(2px); opacity: 0.45; }
+}
+
+.rpg-next-arrow {
+  animation: rpg-next-arrow 600ms steps(1, end) infinite;
+}
+
+@keyframes rpg-mouth-open {
+  0%, 49% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+@keyframes rpg-mouth-closed {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.rpg-mouth-open {
+  animation: rpg-mouth-open 180ms steps(1, end) infinite;
+}
+
+.rpg-mouth-closed {
+  animation: rpg-mouth-closed 180ms steps(1, end) infinite;
+}
+
+@keyframes rpg-think-dot {
+  0%, 24% { opacity: 0.2; }
+  25%, 74% { opacity: 1; }
+  75%, 100% { opacity: 0.2; }
+}
+
+.rpg-think-dot-1 {
+  animation: rpg-think-dot 660ms steps(1, end) 0ms infinite;
+}
+
+.rpg-think-dot-2 {
+  animation: rpg-think-dot 660ms steps(1, end) 220ms infinite;
+}
+
+.rpg-think-dot-3 {
+  animation: rpg-think-dot 660ms steps(1, end) 440ms infinite;
+}
+
+@keyframes rpg-done-pop {
+  0% { transform: translateY(0px); }
+  40% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+.rpg-done-pop {
+  animation: rpg-done-pop 360ms steps(2, end) 1;
+}
+
+@keyframes rpg-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.rpg-cursor {
+  animation: rpg-cursor-blink 800ms steps(1, end) infinite;
+}
+
+@keyframes rpg-led-pulse {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.35; }
+}
+
+.rpg-led-pulse {
+  animation: rpg-led-pulse 700ms steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
